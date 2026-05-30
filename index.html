@@ -25,15 +25,276 @@
 
         header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             color: #4a4a4a;
+            max-width: 550px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
         }
 
         header h1 {
             color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .apology-text {
+            color: #e84118;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .instruction-text {
+            color: #555;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            max-width: 600px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .coupon-card {
+            background-color: var(--card-color);
+            border-radius: 15px;
+            height: 140px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 10px;
+            transition: transform 0.2s;
+        }
+
+        .coupon-card:hover {
+            transform: scale(1.03);
+        }
+
+        .coupon-content {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .scratch-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #d6d6d6 25%, #c2c2c2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-weight: bold;
+            font-size: 15px;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            z-index: 2;
+        }
+
+        .scratch-overlay span {
+            font-size: 22px;
             margin-bottom: 5px;
         }
 
+        .coupon-card.scratched .scratch-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.9);
+        }
+
+        #final-message {
+            display: none;
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease forwards;
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #final-message h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        .letter-p {
+            color: #444;
+            line-height: 1.6;
+            font-size: 15px;
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        .heart {
+            color: var(--primary-color);
+            font-size: 40px;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.1); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.1); }
+            80% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        .translate-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(255, 107, 129, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .translate-btn:hover {
+            background-color: #ff4757;
+            transform: translateY(-2px);
+        }
+
+        #indonesian-message {
+            display: none;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px dashed #ffeef2;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        #indonesian-message h3 {
+            color: var(--accent-color);
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>İyi Ki Doğdun Aşkım, Hayatım, Cicim! 🎂</h1>
+        <p class="apology-text">Öncelikle bugün seni üzdüğüm için özür dilerim bir tanem. Seni kıracak her şeyden uzak olmak tek isteğim.</p>
+        <p class="instruction-text">Şimdi senin için hazırladığım sürpriz kuponları açmak için aşağıdaki kutulara tıkla! ❤️</p>
+    </header>
+
+    <div class="grid-container" id="coupons-grid">
+        <!-- Kuponlar dinamik yüklenecek -->
+    </div>
+
+    <div id="final-message">
+        <div class="heart">❤️</div>
+        <h2>Doğum Günün Kutlu Olsun Hayatım</h2>
+        
+        <!-- Türkçe Metin -->
+        <p class="letter-p">
+            Hayatıma kattığın tüm güzellikler ve yüzüme kondurduğun her tebessüm için sana teşekkür ederim aşkım. Seninle geçen her gün benim en büyük şansım. Ama bu yıl içimdeki heyecan ve mutluluk çok daha bambaşka... Çünkü bu yeni yaşında sadece harika bir eş değil, dünyanın en şefkatli, en güzel annesi olacaksın. Hayatımıza katılacak, canımızdan bir parça olan o küçük melekle beraber büyüyecek ailemizi düşündükçe kalbim göğsüme sığmıyor. İyi ki doğdun, iyi ki benim oldum cicim. Yeni yaşımızda üçümüzün de her an yan yana, sevgi dolu olmasını diliyorum. Seni çok seviyorum.
+        </p>
+
+        <!-- Dil Değiştirme Butonu -->
+        <button class="translate-btn" id="btn-translate" onclick="showIndonesian()">
+            Kalbinin sesini dinlemek için buraya tıkla... ✨
+        </button>
+
+        <!-- Endonezce Metin -->
+        <div id="indonesian-message">
+            <h3>Selamat Ulang Tahun, Sayangku! 🌸</h3>
+            <p class="letter-p" style="font-style: italic; color: #555;">
+                Selamat ulang tahun untuk istriku tercinta, belahan jiwaku. Terima kasih telah membawa kebahagiaan luar biasa di setiap hariku. Tahun ini, ulang tahunmu terasa jauh lebih istimewa dan penuh berkah, karena sebentar lagi kamu akan menjadi seorang ibu yang luar biasa bagi calon anak kita. Membayangkan masa depan bersama bayi kita yang akan lahir, melihatmu memeluknya, membuatku merasa menjadi pria paling beruntung di dunia. Terima kasih telah menjaga titipan indah ini di dalam rahimmu dengan penuh cinta. Semoga di usiamu yang baru, kita bertiga selalu diberkahi kesehatan, kebahagiaan, dan cinta yang tak pernah pudar. Aku sangat mencintaimu, hari ini, esok, dan selamanya, calon ibu terbaikku.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Güncellenmiş kupon listesi (8 Adet)
+        const rewards = [
+            "🍉 İstediğin Bir Gün Yatağa Meyve Servisi",
+            "🎬 Bir Akşam Boyunca Kumanda Tamamen Sende!",
+            "💆‍♀️ 30 Dakikalık Rahatlatıcı Masaj Kuponu",
+            "🍽️ En Sevdiğin Restoranda Baş Başa Akşam Yemeği",
+            "🍦 Sınırsız Tatlı Krizini Çözme Sözü",
+            "✨ Bir Gün Boyunca Tüm Ev İşleri Benden!",
+            "🧺 Harika Bir Pazar Pikniği ve Doğa Yürüyüşü",
+            "🚗 Rotasını Tamamen Senin Belirleyeceğin Bir Hafta Sonu Gezisi"
+        ];
+
+        const grid = document.getElementById('coupons-grid');
+        const finalMessage = document.getElementById('final-message');
+        let scratchedCount = 0;
+
+        rewards.forEach((reward, index) => {
+            const card = document.createElement('div');
+            card.className = 'coupon-card';
+            card.onclick = () => scratchCard(card);
+
+            card.innerHTML = `
+                <div class="scratch-overlay">
+                    <span>🎁</span>
+                    <div>Kupon ${index + 1}</div>
+                </div>
+                <div class="coupon-content">${reward}</div>
+            `;
+
+            grid.appendChild(card);
+        });
+
+        function scratchCard(card) {
+            if (!card.classList.contains('scratched')) {
+                card.classList.add('scratched');
+                scratchedCount++;
+
+                if (scratchedCount === rewards.length) {
+                    setTimeout(() => {
+                        finalMessage.style.display = 'block';
+                        finalMessage.scrollIntoView({ behavior: 'smooth' });
+                    }, 600);
+                }
+            }
+        }
+
+        function showIndonesian() {
+            const indoSection = document.getElementById('indonesian-message');
+            const btn = document.getElementById('btn-translate');
+            
+            indoSection.style.display = 'block';
+            btn.style.display = 'none';
+            
+            setTimeout(() => {
+                indoSection.scrollIntoView({ behavior: 'smooth' });
+            }, 200);
+        }
+    </script>
+</body>
+</html>
         .grid-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
