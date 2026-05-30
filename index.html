@@ -9,6 +9,7 @@
             --primary-color: #ff6b81;
             --background-color: #ffeef2;
             --card-color: #ffffff;
+            --accent-color: #6c5ce7;
         }
 
         body {
@@ -35,8 +36,8 @@
 
         .grid-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
             max-width: 600px;
             width: 100%;
             margin-bottom: 40px;
@@ -45,7 +46,7 @@
         .coupon-card {
             background-color: var(--card-color);
             border-radius: 15px;
-            height: 150px;
+            height: 140px;
             position: relative;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
             overflow: hidden;
@@ -62,15 +63,13 @@
             transform: scale(1.03);
         }
 
-        /* Kartın altındaki gerçek ödül yazısı */
         .coupon-content {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             color: #333;
             line-height: 1.4;
         }
 
-        /* Üstteki kazınacak gri katman */
         .scratch-overlay {
             position: absolute;
             top: 0;
@@ -84,33 +83,33 @@
             align-items: center;
             color: #fff;
             font-weight: bold;
-            font-size: 16px;
+            font-size: 15px;
             transition: opacity 0.5s ease, transform 0.5s ease;
             z-index: 2;
         }
 
         .scratch-overlay span {
-            font-size: 24px;
+            font-size: 22px;
             margin-bottom: 5px;
         }
 
-        /* Kazınmış (açılmış) kart efekti */
         .coupon-card.scratched .scratch-overlay {
             opacity: 0;
             pointer-events: none;
             transform: scale(0.9);
         }
 
-        /* Büyük Final Mesajı Bölümü */
         #final-message {
             display: none;
-            max-width: 500px;
+            max-width: 550px;
+            width: 100%;
             text-align: center;
             background: white;
             padding: 30px;
             border-radius: 20px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.1);
             animation: fadeIn 1s ease forwards;
+            box-sizing: border-box;
         }
 
         @keyframes fadeIn {
@@ -123,9 +122,12 @@
             margin-top: 0;
         }
 
-        #final-message p {
-            color: #555;
+        .letter-p {
+            color: #444;
             line-height: 1.6;
+            font-size: 15px;
+            text-align: justify;
+            text-justify: inter-word;
         }
 
         .heart {
@@ -142,43 +144,92 @@
             80% { transform: scale(1); }
             100% { transform: scale(1); }
         }
+
+        /* Endonezce Butonu ve Bölümü */
+        .translate-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(255, 107, 129, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .translate-btn:hover {
+            background-color: #ff4757;
+            transform: translateY(-2px);
+        }
+
+        #indonesian-message {
+            display: none;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px dashed #ffeef2;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        #indonesian-message h3 {
+            color: var(--accent-color);
+            margin-top: 0;
+        }
     </style>
 </head>
 <body>
 
     <header>
         <h1>İyi Ki Doğdun Sevgilim! 🎂</h1>
-        <p>Sana özel hazırladığım sürpriz kuponları görmek için kutuların üzerine tıkla!</p>
+        <p>Sana özel hazırladığım sürpriz kuponları görmek için tüm kutuların üzerine tıkla!</p>
     </header>
 
-    <!-- Kuponlar Grid Yapısı -->
     <div class="grid-container" id="coupons-grid">
-        <!-- JavaScript dinamik olarak kartları buraya ekleyecek -->
+        <!-- Kuponlar dinamik yüklenecek -->
     </div>
 
-    <!-- Tüm kuponlar açılınca görünecek ana mesaj -->
     <div id="final-message">
         <div class="heart">❤️</div>
-        <h2>Seni Çok Seviyorum!</h2>
-        <p>Hayatımın en güzel detayısın. Yeni yaşında, attığın her adımda ve kurduğun her hayalde yanında olmak için sabırsızlanıyorum. Doğum günün kutlu olsun birtanem!</p>
+        <h2>Doğum Günün Kutlu Olsun Birtanem</h2>
+        
+        <!-- Türkçe Metin -->
+        <p class="letter-p">
+            Hayatıma kattığın tüm güzellikler, yüzüme kondurduğun her tebessüm için sana teşekkür ederim. Seninle geçen her gün, hayatımın en değerli parçası. İyi ki doğdun, iyi ki benim oldun. Yeni yaşında tüm hayallerinin gerçekleşmesini ve her anında yüzünün gülmesini diliyorum. Ben her zaman, her adımında senin yanında olacağım.
+        </p>
+
+        <!-- Dil Değiştirme Butonu -->
+        <button class="translate-btn" id="btn-translate" onclick="showIndonesian()">
+            Kalbinin sesini dinlemek için buraya tıkla... ✨
+        </button>
+
+        <!-- Endonezce Metin -->
+        <div id="indonesian-message">
+            <h3>Selamat Ulang Tahun, Sayangku! 🌸</h3>
+            <p class="letter-p" style="font-style: italic; color: #555;">
+                Selamat ulang tahun untuk orang yang paling berharga dalam hidupku. Terima kasih telah hadir dan membawa begitu banyak kebahagiaan serta kehangatan di setiap hariku. Bersamamu adalah anugerah terindah yang pernah aku miliki. Aku berharap di usiamu yang baru ini, semua impian dan harapanmu bisa terwujud. Ingatlah bahwa aku akan selalu ada di sisimu, mendukungmu, dan mencintaimu di setiap langkah perjalanan kita. Aku sangat mencintaimu, hari ini, esok, dan selamanya.
+            </p>
+        </div>
     </div>
 
     <script>
-        // Eşinize vermek istediğiniz kupon ödülleri (İstediğiniz gibi güncelleyebilirsiniz)
+        // Güncellenmiş ve artırılmış kupon listesi (8 Adet)
         const rewards = [
-            "☕ İstediğin Saatte Yatağa Kahve Servisi",
+            "🍉 İstediğin Bir Gün Yatağa Meyve Servisi",
             "🎬 Bir Akşam Boyunca Kumanda Tamamen Sende!",
-            "💆‍♂️ 30 Dakikalık Masaj Kuponu",
-            "🍽️ En Sevdiğin Restoranda Akşam Yemeği",
-            "🍦 Sınırsız Tatlı Ismarlama Sözü",
-            "✨ Bir Gün Boyunca Tüm Ev İşleri Benden!"
+            "💆‍♀️ 30 Dakikalık Rahatlatıcı Masaj Kuponu",
+            "🍽️ En Sevdiğin Restoranda Baş Başa Akşam Yemeği",
+            "🍦 Sınırsız Tatlı Krizini Çözme Sözü",
+            "✨ Bir Gün Boyunca Tüm Ev İşleri Benden!",
+            "☕ Pazar Sabahı En Sevdiğin Kahve ve Kahvaltı",
+            "🚗 Rotasını Tamamen Senin Belirleyeceğin Bir Hafta Sonu Gezisi"
         ];
 
         const grid = document.getElementById('coupons-grid');
         const finalMessage = document.getElementById('final-message');
         let scratchedCount = 0;
 
-        // Kartları dinamik oluşturma
         rewards.forEach((reward, index) => {
             const card = document.createElement('div');
             card.className = 'coupon-card';
@@ -195,13 +246,11 @@
             grid.appendChild(card);
         });
 
-        // Kart açılma fonksiyonu
         function scratchCard(card) {
             if (!card.classList.contains('scratched')) {
                 card.classList.add('scratched');
                 scratchedCount++;
 
-                // Tüm kartlar açıldıysa final mesajını göster
                 if (scratchedCount === rewards.length) {
                     setTimeout(() => {
                         finalMessage.style.display = 'block';
@@ -209,6 +258,18 @@
                     }, 600);
                 }
             }
+        }
+
+        function showIndonesian() {
+            const indoSection = document.getElementById('indonesian-message');
+            const btn = document.getElementById('btn-translate');
+            
+            indoSection.style.display = 'block';
+            btn.style.display = 'none'; // Tıklandıktan sonra butonu gizler
+            
+            setTimeout(() => {
+                indoSection.scrollIntoView({ behavior: 'smooth' });
+            }, 200);
         }
     </script>
 </body>
